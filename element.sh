@@ -19,4 +19,8 @@ WHERE e.atomic_number::text = :'lookup'
 SQL
 )
 
-printf '%s\n' "$result"
+if [[ -z "$result" ]]; then
+  printf '%s\n' 'I could not find that element in the database.'
+else
+  printf '%s\n' "$result"
+fi

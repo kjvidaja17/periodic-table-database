@@ -14,6 +14,8 @@ FROM elements e
 JOIN properties p USING (atomic_number)
 JOIN types t USING (type_id)
 WHERE e.atomic_number::text = :'lookup'
+   OR lower(e.symbol) = lower(:'lookup')
+   OR lower(e.name) = lower(:'lookup')
 SQL
 )
 
